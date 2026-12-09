@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # The repository is an npm workspace. The root package-lock.json covers
+  # apps/* and packages/*, so "/" is the only npm directory.
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+      next:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+      trpc:
+        patterns:
+          - "@trpc/*"
+      ts-rest:
+        patterns:
+          - "@ts-rest/*"
