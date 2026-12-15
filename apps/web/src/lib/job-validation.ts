@@ -15,7 +15,7 @@ function validateVolumeList(
   volumes.forEach((vol, index) => {
     if (!vol || typeof vol !== "object") return
     const v = vol as Record<string, unknown>
-    if (!v.mountPath) {
+    if (typeof v.mountPath !== "string" || !v.mountPath.trim()) {
       messages.push(`${path}[${index}]: mountPath is required`)
       return
     }
