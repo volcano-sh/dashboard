@@ -13,9 +13,11 @@ export type QueueResourceValidation = {
 export function parseCpuToMillicores(value: string): number | null {
   const v = value.trim()
   if (!v) return null
-  if (v.endsWith("m")) {
+  const suffix = v.slice(-1)
+  if (suffix === "m" || suffix === "M") {
     const n = Number.parseFloat(v.slice(0, -1))
-    return Number.isFinite(n) ? n : null
+    const millicores = suffix === "M" ? n * 1_000_000_000 : n
+    return Number.isFinite(millicores) ? millicores : null
   }
   const n = Number.parseFloat(v)
   return Number.isFinite(n) ? n * 1000 : null
