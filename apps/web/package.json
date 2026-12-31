@@ -27,7 +27,7 @@
     "@volcano/trpc": "^1.30.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "js-yaml": "^4.1.0",
+    "js-yaml": "^4.3.3",
     "lucide-react": "^0.475.0",
     "next": "14.2.18",
     "next-intl": "^3.26.5",
